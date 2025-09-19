@@ -1,0 +1,20 @@
+{% extends 'layouts/base.html' %}
+{% block title %}{{ hotel.name }}{% endblock %}
+{% block content %}
+    <h2>{{ hotel.name }}</h2>
+    <p>{{ hotel.description }}</p>
+    <p>Country: {{ hotel.country }}, City: {{ hotel.city }}</p>
+    <p>Stars: {{ hotel.stars }}</p>
+
+    <h3>Rooms in this hotel:</h3>
+    <ul>
+        {% for room in hotel.room_set.all %}
+            <li>
+                <a href="{% url 'hotel:room_detail' room.pk %}">{{ room.name }} - {{ room.room_type.name }} -
+                    ${{ room.price_per_night }}</a>
+            </li>
+        {% empty %}
+            <li>No rooms available.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

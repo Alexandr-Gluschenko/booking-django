@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}New Booking{% endblock %}
+
+{% block content %}
+    <h2>Create a Booking</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">Book Now</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Room Types{% endblock %}
+
+{% block content %}
+    <h2>Room Types</h2>
+
+    <ul>
+        {% for room_type in room_types %}
+            <li>
+                <strong>{{ room_type.name }}</strong>
+                {% if room_type.rooms.count %}
+                    - {{ room_type.rooms.count }} rooms available
+                {% endif %}
+                | <a href="{% url 'hotels:room_list' %}?type={{ room_type.pk }}">View rooms</a>
+            </li>
+        {% empty %}
+            <li>No Rooms type found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

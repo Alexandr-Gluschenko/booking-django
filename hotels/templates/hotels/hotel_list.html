@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Hotels{% endblock %}
+
+{% block content %}
+    All Hotels
+    <ul>
+        {% for hotel in hotels %}
+            <li>
+                <strong>{{ hotel.name }}</strong> - {{ hotel.city }}, {{ hotel.country }}
+            </li>
+        {% empty %}
+            <li>No hotels available</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
