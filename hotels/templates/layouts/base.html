@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Block Site{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Booking Django</h1>
+    <nav>
+        <a href="{% url 'hotels:hotel_list' %}">Hotels</a>
+        <a href="{% url 'hotels:room_list' %}">Rooms</a>
+        <a href="{% url 'hotels:booking_list' %}">My Bookings</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>&copy; 2025 Booking Django</p>
+</footer>
+</body>
+</html>
